@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg:       #F2EDE4;
+  --bg-warm:  #EDE7DD;
+  --text:     #0D0D0B;
+  --red:      #C41E1E;
+  --muted:    #7A6E61;
+  --border:   #C2BAB0;
+  --rule:     #0D0D0B;
+  --surface:  #E8E2D8;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-mono:  'IBM Plex Mono', 'Courier New', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; padding: 0; margin: 0; }
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── Grain texture ─────────────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23grain)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--text); }
+
+/* ─── Selection ─────────────────────────────────────────── */
+::selection { background: rgba(196,30,30,0.18); color: var(--text); }
+
+/* ─── Typography base ────────────────────────────────────── */
+.font-serif { font-family: var(--font-serif) !important; }
+.font-mono  { font-family: var(--font-mono)  !important; }
+
+/* ─── Colour utilities ───────────────────────────────────── */
+.text-red    { color: var(--red); }
+.text-muted  { color: var(--muted); }
+.bg-bg       { background: var(--bg); }
+.bg-surface  { background: var(--surface); }
+.border-rule { border-color: var(--rule); }
+.border-soft { border-color: var(--border); }
+
+/* ─── Rules ─────────────────────────────────────────────── */
+.rule        { height: 1px;  background: var(--rule);   width: 100%; }
+.rule-thick  { height: 3px;  background: var(--rule);   width: 100%; }
+.rule-red    { height: 2px;  background: var(--red);    width: 100%; }
+.rule-thin   { height: 1px;  background: var(--border); width: 100%; }
+
+/* ─── Section label (newspaper section marker) ───────────── */
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.section-tag-red {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+/* ─── Pull quote ─────────────────────────────────────────── */
+.pull-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(20px, 2.5vw, 32px);
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--text);
+  border-left: 3px solid var(--red);
+  padding-left: 20px;
+}
+
+/* ─── Drop cap ───────────────────────────────────────────── */
+.drop-cap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 4.5em;
+  font-weight: 700;
+  line-height: 0.75;
+  float: left;
+  margin-right: 6px;
+  margin-top: 4px;
+  color: var(--text);
+}
+
+/* ─── Byline ─────────────────────────────────────────────── */
+.byline {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ─── Column layout (newspaper) ─────────────────────────── */
+.col-2-news {
+  column-count: 2;
+  column-gap: 32px;
+  column-rule: 1px solid var(--border);
+  text-align: justify;
+  hyphens: auto;
+}
+.col-3-news {
+  column-count: 3;
+  column-gap: 28px;
+  column-rule: 1px solid var(--border);
+  text-align: justify;
+  hyphens: auto;
+}
+@media (max-width: 640px) {
+  .col-2-news { column-count: 1; }
+  .col-3-news { column-count: 1; }
+}
+@media (max-width: 900px) {
+  .col-3-news { column-count: 2; }
+}
+
+/* ─── Body text ──────────────────────────────────────────── */
+.body-text {
+  font-family: var(--font-serif);
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.72;
+  font-weight: 400;
+  color: var(--text);
+}
+
+/* ─── Hover underline ────────────────────────────────────── */
+.hover-ul { position: relative; display: inline; }
+.hover-ul::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--red);
+  transition: width 0.3s ease;
+}
+.hover-ul:hover::after { width: 100%; }
+
+/* ─── Masthead title ─────────────────────────────────────── */
+.masthead {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+/* ─── Issue info strip ───────────────────────────────────── */
+.issue-strip {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ─── Classified box ─────────────────────────────────────── */
+.classified {
+  border: 1px solid var(--border);
+  padding: 12px 14px;
+  background: var(--bg-warm);
+}
+
+/* ─── Stat big ───────────────────────────────────────────── */
+.stat-big {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--red);
+}
+
+/* ─── Reveal animation class (Framer triggers) ───────────── */
+.clip-hidden { clip-path: inset(0 100% 0 0); }
+.clip-show   { clip-path: inset(0 0% 0 0); }
+
+/* ─── Marquee ────────────────────────────────────────────── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+/* ─── Tag ────────────────────────────────────────────────── */
+.tag-print {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  background: var(--bg);
+}
+.tag-red {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  border: 1px solid rgba(196,30,30,0.35);
+  padding: 2px 8px;
+  background: rgba(196,30,30,0.05);
+}
+
+/* ─── Cursor ─────────────────────────────────────────────── */
+@media (max-width: 768px) { body { cursor: auto; } }
